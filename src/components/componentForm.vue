@@ -13,6 +13,7 @@
         v-for="acount in acounts"
         :key="acount.id"
         :acount="acount"
+        @save="addData"
       )
 </template>
 
@@ -23,7 +24,7 @@ import {storeToRefs} from 'pinia'
 const store = useStore()
 const {acounts} = storeToRefs(store)  
 
-const addAcount = () => {
+const addAcount = ():void => {
   store.addAcount({
     labels: [],
     type: 'Локальная',
@@ -31,6 +32,11 @@ const addAcount = () => {
     password: ''
   })
 }
+
+const addData = (acount):void =>{
+  console.log(acount)
+
+} 
 
 </script>
 

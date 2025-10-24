@@ -18,7 +18,7 @@ export const useStore = defineStore('acounts', {
         id: Date.now().toString(),
         ...acount
       })
-      console.log(this.acounts)
+    
 
     }
   }
