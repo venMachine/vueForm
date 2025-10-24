@@ -1,5 +1,5 @@
 <template lang="pug">
-  .acount-form
+  form.acount-form(@submit.prevent) 
     .acount-header
       h2 Учетная запись
       button(@click="addAcount") +
@@ -14,6 +14,7 @@
         :key="acount.id"
         :acount="acount"
         @save="addData"
+        @delete = 'deleteAcount'
       )
 </template>
 
@@ -21,7 +22,9 @@
 import {useStore} from '@/stores/acount'
 import componentItem from './componentItem.vue'
 import {storeToRefs} from 'pinia'
+import type {Aсount} from '@/stores/acount'
 const store = useStore()
+
 const {acounts} = storeToRefs(store)  
 
 const addAcount = ():void => {
@@ -33,13 +36,20 @@ const addAcount = ():void => {
   })
 }
 
-const addData = (acount):void =>{
-  console.log(acount)
-
+const addData = (acount:Aсount):void =>{
+  store.updateAcount(acount)
 } 
+
+const deleteAcount =  (id: string):void =>{
+
+  console.log(id)
+   store.deletAcount(id)
+}
+
 
 </script>
 
-<style lang="scss">
+<style lang="scss" scoped>
+
 
 </style>
