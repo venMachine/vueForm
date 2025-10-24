@@ -1,67 +1,65 @@
 <template lang="pug">
     .acount
       .acount-row
-        .acount-group
-          label 
+        .acount-group 
           input(
             type="text"
             placeholder="XXXX"
             maxlength="50"
             v-model='labels'
             @blur='saveForm'
-            :class='{error: errors.labels}'
             autocomplete="off"
           )
         
-        .acount-group
-          label 
+        .acount-group 
           select(
           v-model='type'
-          @chanse="onChange"
+          @change="onChange"
           )
             option(value="Локальная") Локальная
             option(value="LDAP") LDAP
         
-        .acount-group
-          label 
+        .acount-group(:class="{ 'acount-grouptwo' : !showPassword }")
           input(
             type="text" 
             maxlength="100"
             v-model='login'
             @blur='saveForm'
+            placeholder="Введите логин"
             :class='{error: errors.login}'
             autocomplete="username"
             suggested="username" 
           )
         
-        .acount-group(v-if="showPassword")
-          label 
-          input(
-            :type="showText ? 'text' : 'password'"
-            maxlength="100"
-            v-model='password'
-            @blur='saveForm'
-            :class='{error: errors.password}'
-            autocomplete="current-password" 
+        .acount-group.password-group(v-if="showPassword")
+          .password-wrapper 
+            input(
+              :type="showText ? 'text' : 'password'"
+              maxlength="100"
+              v-model='password'
+              @blur='saveForm'
+              placeholder="Введите пароль"
+              :class='{error: errors.password}'
+              autocomplete="current-password" 
 
-          )
-          .password-toggle(@click="showText = !showText")
-                img(
-                    v-if="showText" 
-                    src="/icons/eye.svg" 
-                    alt="Скрыть пароль"
-                    width="20" 
-                    height="20"
-                    )
-                img(
-                    v-else 
-                    src="/icons/eye-crossed.svg" 
-                    alt="Показать пароль"
-                    width="20" 
-                    height="20"
-                  )    
+            )
+            .password-toggle(@click="showText = !showText")
+                  img(
+                      v-if="showText" 
+                      src="/icons/eye.svg" 
+                      alt="Скрыть пароль"
+                      width="20" 
+                      height="20"
+                      )
+                  img(
+                      v-else 
+                      src="/icons/eye-crossed.svg" 
+                      alt="Показать пароль"
+                      width="20" 
+                      height="20"
+                    )    
         .acount-group
-          .acount-group_button(@click="emit('delete',acount.id)") X
+          .acount-group_button(@click="$emit('delete',acount.id)") X
 </template>
 
 <script setup lang="ts">
@@ -86,8 +84,6 @@ const showText =  ref<boolean>(false)
 const showPassword = computed<boolean>(() => type.value === 'Локальная')
 
 const errors = reactive({
-  labels: '',
-  type: '',
   login: '',
   password: ''
 })
@@ -138,24 +134,61 @@ watch(()=>props.acount,(newAcount)=>{
 },{deep:true})
 
 
-
-
-  
-
-
-
-
-
-
-
-
-
 </script>
 
 <style lang="scss">
+
+
+.acount {
+  padding: 16px;
+}
+
+.acount-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 1fr auto;
+  gap: 12px;
+  align-items: start;
+}
+
+.acount-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.acount-grouptwo{
+   grid-column: span 2; 
+}
+
+input, select {
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  padding: 8px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
 input.error {
   border-color: Red;
 }
+
+.password-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.password-toggle {
+  position: absolute;
+  right: 8px;
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 4px;
+}
+
+.password-wrapper input {
+  padding-right: 40px;
+}
+
 .acount-group_button{
   width: 30px;
   height: 30px;
@@ -166,10 +199,11 @@ input.error {
   box-shadow: 0 3px 6px 0 rgba(0, 0, 0, 0.5);
   cursor: pointer;
   user-select: none;
-  margin-top: 10px;
   &:active{
     box-shadow: inset 0 3px 6px 0 rgba(0, 0, 0, 0.5);
   } 
 }
+
+
 
 </style>
